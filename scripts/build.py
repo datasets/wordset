@@ -15,7 +15,7 @@ for path in sorted(glob.glob(os.path.join(src, 'data', '*.json'))):
         for i, m in enumerate(ms, 1):
             meanings.append({'meaning_id': m['id'], 'word': e['word'], 'meaning_order': i,
                              'part_of_speech': m['speech_part'], 'definition': m['def'].strip(),
-                             'example': (m.get('example') or '').strip(),
+                             'example': (m.get('example') or m.get('-example') or '').strip(),  # one source entry has a malformed '-example' key
                              'synonyms': '; '.join(s for s in m.get('synonyms', []) if s),
                              'labels': '; '.join(l['name'] if isinstance(l, dict) else str(l) for l in m.get('labels', []))})
 words.sort(key=lambda w: (w['word'].lower(), w['word']))

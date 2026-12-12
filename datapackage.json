@@ -1,7 +1,7 @@
 {
   "name": "wordset",
   "title": "Wordset: An Open English Dictionary (108,000 Words)",
-  "description": "An open English dictionary: 108,000 words and phrases with 163,000 definitions, parts of speech, example sentences and synonyms, from the Wordset project (built on Princeton's WordNet and edited by volunteers in 2015-2017). 'Cut' has more meanings than any other word, 70, ahead of 'break' (61) and 'run' (57).",
+  "description": "An open English dictionary: 108,000 words and phrases with 163,000 definitions, parts of speech, example sentences and synonyms, from the Wordset project (built on Princeton's WordNet and edited by volunteers in 2015-2017). In Wordset, 'cut' has more meanings than any other word, 70, ahead of 'break' (61) and 'run' (57).",
   "status": "enriched",
   "version": "2025.03.14",
   "keywords": [
