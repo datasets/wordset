@@ -1,0 +1,191 @@
+{
+  "name": "wordset",
+  "title": "Wordset: An Open English Dictionary (108,000 Words)",
+  "description": "An open English dictionary: 108,000 words and phrases with 163,000 definitions, parts of speech, example sentences and synonyms, from the Wordset project (built on Princeton's WordNet and edited by volunteers in 2015-2017). 'Cut' has more meanings than any other word, 70, ahead of 'break' (61) and 'run' (57).",
+  "status": "enriched",
+  "version": "2025.03.14",
+  "keywords": [
+    "English dictionary dataset",
+    "open source dictionary",
+    "word definitions CSV",
+    "Wordset",
+    "WordNet",
+    "synonyms dataset",
+    "parts of speech",
+    "words with the most meanings",
+    "English words list with definitions",
+    "dictionary data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0",
+      "title": "Creative Commons Attribution-ShareAlike 4.0: \"Wordset by Wordset, Inc. is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License\"; includes WordNet 3.0, Copyright 2006 Princeton University (notice in README).",
+      "path": "https://github.com/wordset/wordset-dictionary/blob/master/LICENSE"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wordset dictionary (github.com/wordset/wordset-dictionary), commit 4503bfa, data/*.json",
+      "path": "https://github.com/wordset/wordset-dictionary/tree/4503bfafbe4556361a296b9d368c18168dfb56c3/data"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "name": "meanings",
+      "path": "data/meanings.csv",
+      "title": "Definitions: one row per meaning of a word",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "meaning_id",
+            "type": "string",
+            "description": "Wordset meaning ID (shared by spelling variants such as aesthetic and esthetic)."
+          },
+          {
+            "name": "word",
+            "type": "string",
+            "description": "The word or phrase."
+          },
+          {
+            "name": "meaning_order",
+            "type": "integer",
+            "description": "Order of the meaning within the word, from 1."
+          },
+          {
+            "name": "part_of_speech",
+            "type": "string",
+            "description": "noun, verb, adjective, adverb, or (rarely) phrase, pronoun, interjection, preposition, article."
+          },
+          {
+            "name": "definition",
+            "type": "string",
+            "description": "The definition."
+          },
+          {
+            "name": "example",
+            "type": "string",
+            "description": "An example sentence, where given (about a quarter of meanings)."
+          },
+          {
+            "name": "synonyms",
+            "type": "string",
+            "description": "Synonyms, separated by \"; \", where given."
+          },
+          {
+            "name": "labels",
+            "type": "string",
+            "description": "Usage labels such as idiom, slang, British or American, separated by \"; \"."
+          }
+        ],
+        "primaryKey": [
+          "word",
+          "meaning_order"
+        ]
+      }
+    },
+    {
+      "name": "words",
+      "path": "data/words.csv",
+      "title": "Words, with their number of meanings",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "word",
+            "type": "string",
+            "description": "The word or phrase."
+          },
+          {
+            "name": "wordset_id",
+            "type": "string",
+            "description": "Wordset ID (shared by spelling variants)."
+          },
+          {
+            "name": "meanings",
+            "type": "integer",
+            "description": "Number of meanings."
+          },
+          {
+            "name": "labels",
+            "type": "string",
+            "description": "Word-level labels (such as British or American spelling), separated by \"; \"."
+          }
+        ],
+        "primaryKey": [
+          "word"
+        ]
+      }
+    },
+    {
+      "name": "parts-of-speech",
+      "path": "data/parts-of-speech.csv",
+      "title": "Meanings by part of speech",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "part_of_speech",
+            "type": "string",
+            "description": "Part of speech."
+          },
+          {
+            "name": "meanings",
+            "type": "integer",
+            "description": "Meanings."
+          },
+          {
+            "name": "percent",
+            "type": "number",
+            "description": "Share of all meanings, 1 decimal."
+          }
+        ],
+        "primaryKey": [
+          "part_of_speech"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "most-meanings",
+      "title": "'Cut' has more meanings than any other English word in Wordset: 70",
+      "description": "The 12 words with 44 or more separate meanings in the Wordset dictionary. Short, everyday words dominate: cut (70), break (61), run (57), play (52) and make (51).",
+      "resourceName": "words",
+      "specType": "plot",
+      "spec": {
+        "height": 420,
+        "marginLeft": 80,
+        "x": {
+          "grid": true,
+          "label": "Meanings in the dictionary"
+        },
+        "y": {
+          "label": null
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "meanings",
+            "y": "word",
+            "fill": "#111827",
+            "sort": "meanings",
+            "filter": [
+              {
+                "field": "meanings",
+                "gte": 44
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
